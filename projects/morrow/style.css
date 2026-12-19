@@ -23,6 +23,7 @@
   --ink: #32190f;
   --red: #b62d17;
   --edge: clamp(24px, 4.2vw, 110px);
+  --gallery-edge: 7vw;
   --display: Fraunces, Georgia, serif;
   --ease: cubic-bezier(.2,.75,.2,1);
   scroll-behavior: smooth;
@@ -120,7 +121,7 @@ em { font-weight: 455; font-variation-settings: "opsz" 105 }
 }
 .compact .emblem { width: 44px; color: var(--red) }
 .compact .find { font-size: .91rem; background: var(--red); color: var(--paper); padding: .74em 1.3em }
-.compact .find:hover { background: var(--ink) }
+.compact .find:hover { background: var(--ink); border-color: var(--ink) }
 .compact nav { gap: 32px; font-size: .94rem }
 
 /* The first image unfolds once. Vertical page movement stays native. */
@@ -214,14 +215,16 @@ em { font-weight: 455; font-variation-settings: "opsz" 105 }
   transition: padding .35s, background .35s, bottom .35s, right .35s;
   z-index: 6;
 }
-.sound.floating { bottom: 22px; right: 24px; padding: 13px 18px; background: var(--ink); box-shadow: 0 3px 16px #290c0a26 }
+.sound:hover { opacity: .82 }
+.sound.floating { bottom: 22px; right: 24px; padding: 13px 18px; background: var(--ink); box-shadow: 0 0 0 1px #fff5df33, 0 4px 16px #1d0e0940 }
+.sound.floating:hover { opacity: 1; background: #472416 }
 .equalizer { display: flex; align-items: center; gap: 3px; height: 22px }
 .equalizer i { display: block; width: 2px; border-radius: 2px; background: currentColor; height: 7px }
 .equalizer i:nth-child(2) { height: 14px; animation-delay: -.15s !important }
 .equalizer i:nth-child(3) { height: 21px; animation-delay: -.42s !important }
 .equalizer i:nth-child(4) { height: 11px; animation-delay: -.28s !important }
 .equalizer i:nth-child(5) { height: 6px; animation-delay: -.36s !important }
-.sound:is(:hover,[aria-pressed=true]) i { animation: play .54s ease-in-out infinite alternate }
+.sound.is-playing i { animation: play .54s ease-in-out infinite alternate }
 @keyframes unfold { from { clip-path: inset(50% 47% round 20px) } 42% { clip-path: inset(24% 29% round 20px) } to { clip-path: inset(0 round 0) } }
 @keyframes settle { from { scale: 1.19 } }
 @keyframes letter { from { opacity: 0; transform: translateY(47%) scale(.7) rotate(8deg) } }
@@ -264,55 +267,105 @@ em { font-weight: 455; font-variation-settings: "opsz" 105 }
 .story-images { position: absolute; inset: 0 }
 
 /* Menu and tasting notes */
-.menu { display: grid; align-items: center; min-height: 100svh; padding: max(108px,9vw) 7vw; background: #f5e5ca }
-.menu-container { width: min(100%, 1540px); margin: auto; display: grid; grid-template-columns: 54% 34%; gap: 9%; align-items: center }
-.menu h2 { color: var(--red) }
+.menu { min-height: 100svh; padding: max(96px, 12svh) 7vw max(64px, 8svh); background: #f5e5ca }
+.menu-container { width: min(100%, 1540px); margin: auto; display: grid; grid-template-columns: 54% 34%; gap: 9%; align-items: start }
+.menu h2 { color: var(--red); font-size: clamp(3.65rem,min(7.1vw,12svh),10rem) }
 .filters, .gallery-controls { display: flex; align-items: center; gap: .55rem }
-.filters { margin: 2rem 0 }
+.filters { position: relative; margin: clamp(16px,2.5svh,30px) 0 }
+.filters::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--width,0px);
+  transform: translateX(var(--left,0px));
+  border-radius: 40px;
+  background: var(--red);
+  transition: transform .46s var(--ease), width .46s var(--ease);
+}
 .filters button {
+  position: relative;
   padding: .64em 1.25em;
   border-radius: 40px;
   font-weight: 530;
   font-size: .95rem;
   border: 1px solid #32190f73;
-  transition: .28s;
+  transition: color .22s, border-color .28s;
 }
-.filters button:hover { border-color: var(--ink); background: var(--paper) }
-.filters [aria-pressed=true], .filters [aria-pressed=true]:hover { color: var(--paper); background: var(--red); border-color: var(--red) }
+.filters button:hover { border-color: var(--ink) }
+.filters [aria-pressed=true] { color: var(--paper); border-color: transparent; outline-color: var(--red) }
+.filters:not([style]) [aria-pressed=true] { background: var(--red) }
 .dishes { border-top: 1px solid #32190f66 }
 .dish {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0,1fr) auto auto;
   width: 100%;
   align-items: center;
   gap: 4%;
   text-align: left;
-  padding: clamp(18px,1.6vw,32px) 0;
+  padding: clamp(12px,1.6svh,25px) 0;
   border-bottom: 1px solid #32190f66;
-  transition: color .25s;
+  transition: color .32s;
+  scroll-margin: 96px 0;
 }
-.dish-name { font: 500 clamp(1.65rem,2.45vw,3.4rem)/1.2 var(--display); letter-spacing: -.05em; transition: translate .36s var(--ease) }
-.dish-name small { display: block; font: 400 clamp(.9rem,1.11vw,1.14rem)/1.4 "DM Sans", sans-serif; margin-top: .3em; letter-spacing: 0; color: #644739 }
-.dish:is(:hover,:focus-visible) { color: var(--red) }
-.dish:is(:hover,:focus-visible) .dish-name { translate: 6px 0 }
+.dish img { display: none }
+.dish::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .52s var(--ease);
+}
+.dish-name { font: 500 clamp(1.55rem,min(2.24vw,4svh),3.25rem)/1.15 var(--display); letter-spacing: -.045em; transition: translate .46s var(--ease) }
+.dish-name small { display: block; font: 400 clamp(.9rem,1.08vw,1.12rem)/1.35 "DM Sans", sans-serif; margin-top: .25em; letter-spacing: 0; color: #644739 }
+.dish:is(.previewing,:focus-visible) { color: var(--red) }
+.dish:is(.previewing,:focus-visible)::after { transform: scaleX(1) }
+.dish:is(.previewing,:focus-visible) .dish-name { translate: 7px 0 }
 .plus { width: 18px; height: 18px; position: relative; display: grid; place-items: center; transition: rotate .42s var(--ease) }
 .plus::before, .plus::after { position: absolute; content: ""; width: 100%; height: 1.5px; background: currentColor }
 .plus::after { rotate: 90deg }
-.dish:hover .plus { rotate: 90deg }
+.dish .plus { width: 34px; height: 34px; border-radius: 50%; transition: rotate .52s var(--ease), color .28s, background .28s }
+.dish .plus::before, .dish .plus::after { width: 16px }
+.dish:is(:hover,:focus-visible) .plus { rotate: 90deg; background: var(--red); color: var(--paper) }
 .price { font-weight: 550; font-size: clamp(1rem,1.3vw,1.35rem) }
 .note { font-size: .92rem; margin-top: 1.45em; color: #644739 }
-.stack { position: relative; aspect-ratio: 1/1.12 }
-.stack img {
+.stack {
+  position: sticky;
+  top: max(110px, calc(52svh - 16vw));
+  margin-top: clamp(50px, 8svh, 110px);
+  justify-self: center;
+  width: min(100%, 58svh);
+  aspect-ratio: 1/1.12;
+  pointer-events: none;
+}
+.prints, .glints {
   position: absolute;
+  translate: 0 var(--lift, -3%);
+  transition: translate .84s var(--ease);
+}
+.prints { inset: 0 }
+.glints { width: 14%; left: -12%; top: -7%; color: var(--red); stroke-dasharray: 52 }
+.prints img {
+  position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
   object-fit: cover;
   border-radius: 5px;
-  box-shadow: 0 8px 16px #4521101a;
+  box-shadow: 0 9px 22px #45211022;
+  opacity: 0;
+  transform: translate(7%, 1%) rotate(14deg) scale(.92);
+  transition: transform .78s cubic-bezier(.19,.74,.19,1), opacity .46s ease;
 }
-.stack img:first-child { transform: translate(4%, 0) rotate(10deg) }
-.stack img:nth-child(2) { transform: translate(1%, -1%) rotate(3deg) }
-.stack img:last-child { transform: translate(-2%, 0) rotate(-5deg) }
+.prints img:nth-last-child(3) { opacity: 1; transform: translate(4%, 0) rotate(10deg) scale(.97) }
+.prints img:nth-last-child(2) { opacity: 1; transform: translate(1%, -1%) rotate(3deg) scale(.99) }
+.prints img:last-child { opacity: 1; transform: translate(-2%, 0) rotate(-5deg) scale(1) }
+@starting-style {
+  .prints img:last-child { opacity: 0; transform: translate(-9%, 7%) rotate(-13deg) scale(.95) }
+}
 body:has(dialog[open]) { overflow: hidden }
 .detail {
   position: fixed;
@@ -323,14 +376,18 @@ body:has(dialog[open]) { overflow: hidden }
   color: var(--ink);
   background: var(--paper);
   max-height: 90svh;
+  overscroll-behavior: contain;
 }
 .detail[open] { display: grid; grid-template-columns: 46% 54%; animation: up .38s var(--ease) backwards }
+.detail[open] .detail-copy { animation: up .48s .08s var(--ease) backwards }
+.detail[open] img { animation: unveil .56s var(--ease) backwards }
+@keyframes unveil { from { clip-path: inset(5% 5% 5% 5% round 12px) } to { clip-path: inset(0 round 0) } }
 .detail::backdrop { background: #1d0e09b8 }
 .detail img { object-fit: cover; width: 100%; height: 100% }
 .detail-copy { padding: 54px 10% 42px; align-self: center }
 .detail h3 { font-size: clamp(2.4rem,4.3vw,4rem); color: var(--red); margin: .4em 0; letter-spacing: -.045em }
 .detail .info { font-size: .9rem; margin-top: 1.5em; color: #624134 }
-.close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper); border-radius: 50% }
+.close { position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper); border-radius: 50%; box-shadow: 0 2px 10px #1d0e0933; outline-offset: 2px }
 .close .plus { rotate: 45deg }
 .close:hover .plus { rotate: 135deg }
 
@@ -347,7 +404,7 @@ body:has(dialog[open]) { overflow: hidden }
   padding: 8svh 0 0;
 }
 .gallery-head {
-  margin: 0 7vw 5svh;
+  margin: 0 var(--gallery-edge) 5svh;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -356,12 +413,12 @@ body:has(dialog[open]) { overflow: hidden }
 .gallery-controls { gap: 1.55rem }
 .gallery-controls button { position: relative; padding: 10px 0; color: #e1c4ad; border-bottom: 1px solid transparent; font-weight: 500 }
 .gallery-controls button:is([aria-pressed=true], :hover) { color: var(--paper); border-color: currentColor }
-.film { display: flex; gap: 3.2vw; margin: 0 7vw; width: max-content }
+.film { display: flex; gap: 3.2vw; margin: 0 var(--gallery-edge); width: max-content }
 .film figure { width: min(71vw,110svh) }
 .film img { width: 100%; height: 52svh; object-fit: cover; border-radius: 4px }
 figcaption { display: flex; align-items: baseline; gap: 1.5em; padding-top: 1.25rem }
 figcaption time { font-size: .94rem; color: #e1c4ad; font-variant-numeric: tabular-nums }
-.progress { margin: 5svh 7vw 0; height: 1px; background: #fff5df45 }
+.progress { margin: 5svh var(--gallery-edge) 0; height: 1px; background: #fff5df45 }
 .progress div { background: var(--paper); width: 33.3333%; height: 100% }
 
 /* Last stop */
@@ -382,13 +439,14 @@ figcaption time { font-size: .94rem; color: #e1c4ad; font-variant-numeric: tabul
   .signoff { width: min(100%, 182svh); margin: auto }
 }
 @media (max-width: 980px) {
+  :root { --gallery-edge: 5vw }
   .menu { padding-inline: 5vw }
   .menu-container { grid-template-columns: 57% 33%; gap: 7% }
   .filters button { font-size: .9rem; padding: .66em 1em }
   .story-copy p:not(.eyebrow) { max-width: 44vw }
   .gallery-controls { gap: 1rem }
-  .gallery-head { margin-inline: 5vw }
   .gallery h2 { font-size: 5.7vw }
+  .film img { height: auto; aspect-ratio: 5 / 4; max-height: 52svh }
 }
 @media (max-aspect-ratio: 11/10) {
   .brand { width: 82vw; top: 30% }
@@ -405,7 +463,7 @@ figcaption time { font-size: .94rem; color: #e1c4ad; font-variant-numeric: tabul
   .header.compact { width: 92%; padding: 8px 13px 8px 16px }
   .header.compact .emblem { width: 41px }
   .compact .find { font-size: .875rem }
-  .nav-toggle { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -6px }
+  .nav-toggle { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -6px; border-radius: 50%; outline-offset: -2px }
   .nav-toggle span { height: 1.5px; width: 25px; background: currentColor; transition: transform .3s }
   .nav-toggle[aria-expanded=true] span:first-child { transform: translateY(3.75px) rotate(45deg) }
   .nav-toggle[aria-expanded=true] span:last-child { transform: translateY(-3.75px) rotate(-45deg) }
@@ -452,27 +510,32 @@ figcaption time { font-size: .94rem; color: #e1c4ad; font-variant-numeric: tabul
   .story-images img:nth-child(3) { left: 10%; bottom: 6%; width: min(23vw,17svh) }
   .story-images img:nth-child(4) { right: 5%; bottom: 2%; width: min(31vw,20svh) }
   .menu { padding: 100px var(--edge) 80px; min-height: auto }
-  .menu-container { display: flex; flex-direction: column; gap: 55px }
+  .menu-container { display: flex; flex-direction: column; gap: 40px; align-items: center }
   .menu-main { width: 100% }
   .menu h2 { text-align: center; font-size: clamp(3.5rem,13vw,5.5rem) }
   .filters { gap: .35rem; justify-content: center; margin: 26px 0 }
   .filters button { font-size: .875rem; padding: .78em clamp(.6em,3.4vw,1.4em) }
-  .dish { gap: .74rem; padding: 19px 0 }
-  .dish-name { font-size: clamp(1.46rem,5.6vw,2rem) }
+  .dish { grid-template-columns: auto minmax(0,1fr) auto auto; gap: clamp(7px,2.4vw,16px); padding: 16px 0 }
+  .dish img { display: block; width: clamp(48px,14vw,76px); aspect-ratio: 1; object-fit: cover; border-radius: 5px; transition: transform .45s var(--ease) }
+  .dish:is(:hover,:focus-visible) img { transform: rotate(-5deg) scale(1.05) }
+  .dish-name { font-size: clamp(1.26rem,5.5vw,1.9rem) }
+  .dish:is(.previewing,:focus-visible) .dish-name { translate: 0 }
+  .dish .plus { width: 26px; height: 26px }
+  .dish .plus::before, .dish .plus::after { width: 14px }
   .dish-name small { font-size: .89rem }
-  .note { font-size: .88rem; padding-right: 42px }
-  .stack { width: min(65vw,320px); aspect-ratio: 1 }
+  .note { font-size: .88rem; padding-right: 60px }
+  .stack { display: none }
   .detail { max-width: 440px }
   .detail[open] { grid-template-columns: 100% }
   .detail img { height: min(36svh, 85vw) }
   .detail-copy { padding: 28px 24px }
-  .gallery-head { flex-direction: column; align-items: start; margin: 0 7vw 3svh; gap: 18px }
+  .gallery-head { flex-direction: column; align-items: start; margin: 0 var(--gallery-edge) 3svh; gap: 18px }
   .gallery h2 { font-size: clamp(3rem,11vw,4.5rem); max-width: 7em }
   .gallery-controls { gap: 1.5rem }
   .gallery-controls button { font-size: .96rem }
   .film { gap: 5vw }
   .film figure { width: 81vw }
-  .film img { height: 43svh }
+  .film img { aspect-ratio: 5 / 4; height: auto; max-height: 43svh }
   figcaption { gap: .85em; font-size: .94rem; padding-top: 1rem }
   .progress { margin-top: 4svh }
   .visit { padding: 110px 6vw 82px }

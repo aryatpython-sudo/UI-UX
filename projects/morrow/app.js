@@ -29,23 +29,30 @@ document.addEventListener('keydown', event => {
   }
 })
 
+const desktopNav = matchMedia('(min-width: 761px)')
+desktopNav.addEventListener('change', event => {
+  if (event.matches && header.classList.contains('expanded')) navigation(false)
+})
+
 const music = createMusic()
 async function setSound(on) {
-  sound.setAttribute('aria-pressed', String(on))
-  sound.setAttribute('aria-label', on ? 'Stop café music' : 'Play café music')
+  sound.classList.toggle('is-playing', on)
+  sound.setAttribute('aria-label', on ? 'Sound on. Stop café music' : 'Sound off. Play café music')
   $('.sound-label').textContent = on ? 'Sound on' : 'Sound off'
   if (!on) return music.stop()
   try {
     await music.play()
   } catch {
-    setSound(false)
+    sound.classList.remove('is-playing')
+    sound.setAttribute('aria-label', 'Retry audio. Play café music')
     $('.sound-label').textContent = 'Retry audio'
+    music.stop()
   }
 }
-sound.addEventListener('click', () => setSound(sound.getAttribute('aria-pressed') !== 'true'))
+sound.addEventListener('click', () => setSound(!sound.classList.contains('is-playing')))
 window.addEventListener('pagehide', () => setSound(false))
 
-const localClock = new Intl.DateTimeFormat('en-US', {
+const localClock = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
 })
 function showHours() {
@@ -60,26 +67,70 @@ function showHours() {
 showHours()
 setInterval(showHours, 15000)
 
-// Menu buttons provide a pointer preview and the same full details by touch or keyboard.
+// The last print is the front of the deck. Keep the old prints in view until
+// the incoming one has decoded and settled, even on a fast pass over the list.
+const filters = $('.filters')
 const categories = all('.filters button')
+const lists = categories.map(button => document.getElementById(button.getAttribute('aria-controls')))
 const dishes = all('.dish')
-const stack = all('.stack img')
+const deck = $('.prints')
+const glints = all('.glints path')
 const dialog = $('.detail')
 let currentGroup = 0
-let previewIndex = 0
-function preview(index) {
-  if (previewIndex === index) return
-  previewIndex = index
-  const start = currentGroup * 3
-  stack.forEach((photo, layer) => {
-    const dish = dishes[start + (index + 2 - layer) % 3]
-    photo.src = 'assets/' + dish.dataset.photo + '.webp'
-    if (reduce.matches) return
-    photo.getAnimations().forEach(animation => animation.cancel())
-    photo.animate([
-      { translate: '9% 5%', rotate: '8deg', opacity: .45 },
-      { translate: '0 0', rotate: '0deg', opacity: 1 }
-    ], { duration: 360, delay: layer * 28, fill: 'backwards', easing: 'cubic-bezier(.16,.7,.25,1)' })
+let shown = dishes[0]
+let request = 0
+let hoverTimer
+let cleanupTimer
+shown.classList.add('previewing')
+
+function positionFilter() {
+  const active = categories[currentGroup]
+  filters.style.setProperty('--left', active.offsetLeft + 'px')
+  filters.style.setProperty('--width', active.offsetWidth + 'px')
+}
+function trimDeck() {
+  while (deck.childElementCount > 3) deck.firstElementChild.remove()
+}
+async function preview(dish) {
+  clearTimeout(hoverTimer)
+  const id = ++request
+  if (shown === dish) return
+  const incoming = new Image()
+  incoming.alt = ''
+  incoming.src = dish.querySelector('img').src
+  try {
+    await incoming.decode()
+  } catch {
+    return // Leave the current photograph in place on a failed request.
+  }
+  if (id !== request) return
+
+  shown.classList.remove('previewing')
+  shown = dish
+  shown.classList.add('previewing')
+  const rows = [...lists[currentGroup].children]
+  const position = rows.indexOf(dish) / Math.max(1, rows.length - 1)
+  deck.parentElement.style.setProperty('--lift', (position - .5) * 6 + '%')
+
+  clearTimeout(cleanupTimer)
+  deck.append(incoming)
+  if (reduce.matches) return trimDeck()
+  cleanupTimer = setTimeout(trimDeck, 850)
+  glints.forEach((ray, index) => {
+    ray.animate([
+      { strokeDashoffset: 52, opacity: 0 },
+      { strokeDashoffset: 0, opacity: 1 }
+    ], { duration: 430, delay: 110 + index * 52, fill: 'backwards', easing: 'ease-out' })
+  })
+}
+
+function revealList(list) {
+  if (reduce.matches) return
+  Array.from(list.children).forEach((row, i) => {
+    row.animate([
+      { opacity: 0, transform: 'translateY(14px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 410, delay: i * 54, fill: 'backwards', easing: 'cubic-bezier(.2,.75,.2,1)' })
   })
 }
 function setActive(group, index) {
@@ -87,27 +138,34 @@ function setActive(group, index) {
 }
 categories.forEach((button, group) => button.addEventListener('click', () => {
   if (group === currentGroup) return
+  lists[currentGroup].hidden = true
   currentGroup = group
   setActive(categories, group)
-  dishes.forEach((dish, index) => {
-    dish.hidden = Math.floor(index / 3) !== group
-    if (!dish.hidden && !reduce.matches) {
-      dish.animate([{ opacity: .25, translate: '0 10px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 280, delay: index % 3 * 35, fill: 'backwards', easing: 'ease-out' })
-    }
-  })
-  preview(group * 3)
+  positionFilter()
+  const list = lists[group]
+  list.hidden = false
+  revealList(list)
+  preview(list.firstElementChild)
 }))
-dishes.forEach((dish, i) => {
+dishes.forEach(dish => {
+  const thumb = new Image()
+  thumb.alt = ''
+  thumb.loading = 'lazy'
+  thumb.src = 'assets/' + dish.dataset.photo + '.webp'
+  dish.prepend(thumb)
   dish.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') preview(i)
+    if (event.pointerType === 'touch') return
+    clearTimeout(hoverTimer)
+    ++request
+    hoverTimer = setTimeout(() => preview(dish), 75)
   })
-  dish.addEventListener('focus', () => preview(i))
+  dish.addEventListener('pointerleave', () => clearTimeout(hoverTimer))
+  dish.addEventListener('focus', () => preview(dish))
   dish.addEventListener('click', () => {
-    preview(i)
+    preview(dish)
     const title = dish.querySelector('.dish-name').firstChild.textContent
     $('#item-title').textContent = title
-    $('.detail img').src = 'assets/' + dish.dataset.photo + '.webp'
+    $('.detail img').src = thumb.src
     $('.detail img').alt = title
     $('.detail .eyebrow').textContent = categories[currentGroup].textContent + ' · ' + dish.querySelector('.price').textContent
     $('.description').textContent = dish.dataset.details
@@ -115,6 +173,13 @@ dishes.forEach((dish, i) => {
     dialog.showModal()
   })
 })
+// Warm the small menu photos near the section, outside the opening page load.
+const warm = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return
+  warm.disconnect()
+  for (const image of all('.dish img')) image.loading = 'eager'
+}, { rootMargin: '450px' })
+warm.observe($('.menu'))
 $('.close').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return
@@ -129,14 +194,12 @@ if ('IntersectionObserver' in window && !reduce.matches) {
       if (!isIntersecting) continue
       enter.unobserve(target)
       if (reduce.matches) continue
+      if (target.matches('.menu-main')) revealList(lists[currentGroup])
       const stack = target.matches('.stack')
-      const elements = stack ? [...target.children] : [target]
-      elements.forEach((el, index) => {
-        el.animate([
-          { opacity: .1, translate: stack ? '0 18%' : '0 34px', rotate: stack ? '10deg' : '0deg' },
-          { opacity: 1, translate: '0 0', rotate: '0deg' }
-        ], { duration: stack ? 740 : 560, delay: index * 90, fill: 'backwards', easing: 'cubic-bezier(.2,.75,.2,1)' })
-      })
+      target.animate([
+        { opacity: .1, translate: stack ? '0 14%' : '0 34px', rotate: stack ? '8deg' : '0deg' },
+        { opacity: 1, translate: '0 0', rotate: '0deg' }
+      ], { duration: stack ? 740 : 560, easing: 'cubic-bezier(.2,.75,.2,1)' })
     }
   }, { threshold: .12 })
   all('.story-copy, .menu-main, .stack, .gallery-head, .visit-info, .signoff').forEach(el => enter.observe(el))
@@ -171,6 +234,7 @@ function schedule() {
   queued = true
 }
 function measure() {
+  positionFilter()
   const height = scene.offsetHeight
   const compact = innerWidth <= 760
   const next = [height * .07, height * .14]
@@ -190,7 +254,7 @@ function measure() {
     storyLength: story.offsetHeight - $('.story-scene').offsetHeight,
     galleryTop: gallery.offsetTop,
     galleryLength: gallery.offsetHeight - $('.gallery-window').offsetHeight,
-    travel: film.scrollWidth - document.documentElement.clientWidth * .86,
+    travel: Math.max(0, film.scrollWidth - (document.documentElement.clientWidth - (parseFloat(getComputedStyle(film).marginLeft) || 0) * 2)),
     offsets: sections.map(section => section.offsetTop)
   }
   story.style.setProperty('--copy-height', copy.offsetHeight + 'px')

@@ -75,15 +75,15 @@
           <img src="assets/friends.webp" alt="" width="621" height="621">
           <img src="assets/espresso.webp" alt="" width="621" height="621">
           <img src="assets/booth.webp" alt="" width="621" height="621">
-          <img src="assets/sidewalk.webp" alt="" loading="lazy">
-          <img src="assets/pour.webp" alt="" loading="lazy">
-          <img src="assets/vinyl.webp" alt="" loading="lazy">
-          <img src="assets/croissants.webp" alt="" loading="lazy">
-          <img src="assets/iced.webp" alt="" loading="lazy">
-          <img src="assets/barista.webp" alt="" loading="lazy">
-          <img src="assets/awning.webp" alt="" loading="lazy">
-          <img src="assets/slice.webp" alt="" loading="lazy">
-          <img src="assets/twilight.webp" alt="" loading="lazy">
+          <img src="assets/sidewalk.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/pour.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/vinyl.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/croissants.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/iced.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/barista.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/awning.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/slice.webp" alt="" width="412" height="412" loading="lazy">
+          <img src="assets/twilight.webp" alt="" width="412" height="412" loading="lazy">
         </div>
         <div class="story-copy">
           <p class="eyebrow">Our café</p>
@@ -99,11 +99,11 @@
         <div class="menu-main">
           <h2 id="menu-title">The <em>menu</em></h2>
           <div class="filters" role="group" aria-label="Menu category">
-            <button aria-pressed="true">Coffee</button>
-            <button aria-pressed="false">All-day plates</button>
-            <button aria-pressed="false">Bakery</button>
+            <button type="button" aria-pressed="true" aria-controls="coffee-list">Coffee</button>
+            <button type="button" aria-pressed="false" aria-controls="plates-list">All-day plates</button>
+            <button type="button" aria-pressed="false" aria-controls="bakery-list">Bakery</button>
           </div>
-          <div class="dishes">
+          <div class="dishes" id="coffee-list">
           <button class="dish" data-photo="flat-white" data-details="A double shot of Indian espresso with just enough silky milk to let the coffee come through." data-info="Milk" aria-haspopup="dialog">
             <span class="dish-name">Flat white<small>Double espresso, silky steamed milk</small></span>
             <span class="price">₹240</span>
@@ -119,32 +119,46 @@
             <span class="price">₹320</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="eggs" data-details="Eggs folded slowly with butter and piled on grilled sourdough, with roast tomatoes on the side." data-info="Eggs, milk, wheat" aria-haspopup="dialog" hidden>
+          <button class="dish" data-photo="mocha" data-details="We melt dark chocolate into a double espresso, pour in steamed milk and finish with chocolate curls and a pinch of flaky sea salt." data-info="Milk, soy" aria-haspopup="dialog">
+            <span class="dish-name">Sea salt mocha<small>Dark chocolate, espresso, milk, sea salt</small></span>
+            <span class="price">₹310</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <button class="dish" data-photo="affogato" data-details="A scoop of vanilla bean gelato with a shot of hot espresso poured over it. Take the first spoonful while the centre is still cold." data-info="Milk, eggs" aria-haspopup="dialog">
+            <span class="dish-name">Vanilla affogato<small>Vanilla bean gelato, hot espresso</small></span>
+            <span class="price">₹340</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          </div>
+          <div class="dishes" id="plates-list" hidden>
+          <button class="dish" data-photo="eggs" data-details="Eggs folded slowly with butter and piled on grilled sourdough, with roast tomatoes on the side." data-info="Eggs, milk, wheat" aria-haspopup="dialog">
             <span class="dish-name">Soft scramble<small>Sourdough, chives, roast tomatoes</small></span>
             <span class="price">₹390</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="focaccia" data-details="Rosemary focaccia split and filled with mortadella, mozzarella and a generous spoonful of basil pesto." data-info="Pork, milk, wheat, pine nuts" aria-haspopup="dialog" hidden>
+          <button class="dish" data-photo="focaccia" data-details="Rosemary focaccia split and filled with mortadella, mozzarella and a generous spoonful of basil pesto." data-info="Pork, milk, wheat, pine nuts" aria-haspopup="dialog">
             <span class="dish-name">Mortadella focaccia<small>Mozzarella, basil pesto, mortadella</small></span>
             <span class="price">₹480</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="toast" data-details="Custard-soaked brioche with crisp edges, seasonal berries, crushed pistachios and a drizzle of honey." data-info="Eggs, milk, wheat, pistachios" aria-haspopup="dialog" hidden>
+          <button class="dish" data-photo="toast" data-details="Custard-soaked brioche with crisp edges, seasonal berries, crushed pistachios and a drizzle of honey." data-info="Eggs, milk, wheat, pistachios" aria-haspopup="dialog">
             <span class="dish-name">Brioche French toast<small>Seasonal berries, honey, pistachio</small></span>
             <span class="price">₹420</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="croissant" data-details="Folded with cultured butter, proofed overnight and baked until the outside shatters. Best with the first coffee of the day." data-info="Milk, wheat, eggs" aria-haspopup="dialog" hidden>
+          </div>
+          <div class="dishes" id="bakery-list" hidden>
+          <button class="dish" data-photo="croissant" data-details="Folded with cultured butter, proofed overnight and baked until the outside shatters. Best with the first coffee of the day." data-info="Milk, wheat, eggs" aria-haspopup="dialog">
             <span class="dish-name">Butter croissant<small>Cultured butter, sea salt</small></span>
             <span class="price">₹190</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="cookie" data-details="A soft middle, crisp edges and dark chocolate in every bite. A pinch of sea salt goes on just as it comes out of the oven." data-info="Milk, wheat, eggs, soy" aria-haspopup="dialog" hidden>
+          <button class="dish" data-photo="cookie" data-details="A soft middle, crisp edges and dark chocolate in every bite. A pinch of sea salt goes on just as it comes out of the oven." data-info="Milk, wheat, eggs, soy" aria-haspopup="dialog">
             <span class="dish-name">Dark chocolate cookie<small>Chocolate chunks, flaky sea salt</small></span>
             <span class="price">₹160</span>
             <span class="plus" aria-hidden="true"></span>
           </button>
-          <button class="dish" data-photo="cheesecake" data-details="Baked hot for a dark caramelised top and a soft centre, then chilled overnight. Served by the slice." data-info="Milk, eggs, wheat" aria-haspopup="dialog" hidden>
+          <button class="dish" data-photo="cheesecake" data-details="Baked hot for a dark caramelised top and a soft centre, then chilled overnight. Served by the slice." data-info="Milk, eggs, wheat" aria-haspopup="dialog">
             <span class="dish-name">Basque cheesecake<small>Cream cheese, vanilla, burnt sugar</small></span>
             <span class="price">₹340</span>
             <span class="plus" aria-hidden="true"></span>
@@ -153,9 +167,14 @@
           <p class="note">Please let us know about any allergies before you order.</p>
         </div>
         <div class="stack" aria-hidden="true">
-          <img src="assets/tonic.webp" width="412" height="412" alt="" loading="lazy">
-          <img src="assets/iced-latte.webp" width="412" height="412" alt="" loading="lazy">
-          <img src="assets/flat-white.webp" width="412" height="412" alt="" loading="lazy">
+          <div class="prints">
+            <img src="assets/tonic.webp" width="412" height="412" alt="" loading="lazy">
+            <img src="assets/iced-latte.webp" width="412" height="412" alt="" loading="lazy">
+            <img src="assets/flat-white.webp" width="412" height="412" alt="" loading="lazy">
+          </div>
+          <svg class="glints" viewBox="0 0 76 70" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M32 60Q20 54 5 51"/><path d="M45 41Q35 27 17 14"/><path d="M65 31Q64 17 60 4"/>
+          </svg>
         </div>
       </div>
     </section>
@@ -165,9 +184,9 @@
         <div class="gallery-head">
           <h2 id="gallery-title">A day at <em>Morrow</em></h2>
           <div class="gallery-controls" role="group" aria-label="Show a moment">
-            <button aria-pressed="true">Morning</button>
-            <button aria-pressed="false">Noon</button>
-            <button aria-pressed="false">Evening</button>
+            <button type="button" aria-pressed="true">Morning</button>
+            <button type="button" aria-pressed="false">Noon</button>
+            <button type="button" aria-pressed="false">Evening</button>
           </div>
         </div>
         <div class="film">
@@ -216,13 +235,13 @@
       <div class="credits"><span>Morrow Coffee &amp; Kitchen · A fictional café concept</span><a href="#home">Back to top</a></div>
     </footer>
   </main>
-  <button class="sound" aria-label="Play café music" aria-pressed="false">
+  <button type="button" class="sound" aria-label="Sound off. Play café music">
     <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     <span class="sound-label">Sound off</span>
   </button>
 
   <dialog class="detail" aria-labelledby="item-title">
-    <button class="close" aria-label="Close dish details"><span class="plus" aria-hidden="true"></span></button>
+    <button type="button" class="close" aria-label="Close dish details"><span class="plus" aria-hidden="true"></span></button>
     <img width="412" height="412" alt="">
     <div class="detail-copy">
       <p class="eyebrow"></p>
