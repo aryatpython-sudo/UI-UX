@@ -148,6 +148,12 @@ const photo = $('.hero-photo')
 const brand = $('.brand')
 const story = $('.story')
 const prints = all('.story-images img')
+const scene = $('.story-scene')
+const copy = $('.story-copy')
+const stackFrame = $('.stack')
+const signoff = $('.signoff')
+const frames = all('.film img')
+story.classList.add('moving')
 const gallery = $('.gallery')
 const film = $('.film')
 const progress = $('.progress div')
@@ -158,8 +164,27 @@ let positions
 let activeSection
 let activeMoment
 let queued = false
+let visualY = window.scrollY
+let previousTime = 0
+function schedule() {
+  if (!queued) requestAnimationFrame(render)
+  queued = true
+}
 function measure() {
+  const height = scene.offsetHeight
+  const compact = innerWidth <= 760
+  const next = [height * .07, height * .14]
+  const gap = height * (compact ? .045 : .073)
+  const layout = prints.map((image, i) => {
+    const lane = i % 2
+    const top = next[lane]
+    const size = image.offsetHeight
+    next[lane] += size + gap
+    return { top, size, lane }
+  })
   positions = {
+    height, layout, distances: next.map(end => Math.max(0, end - height)),
+    menuTop: $('#menu').offsetTop,
     heroHeight: hero.offsetHeight,
     storyTop: story.offsetTop,
     storyLength: story.offsetHeight - $('.story-scene').offsetHeight,
@@ -168,13 +193,22 @@ function measure() {
     travel: film.scrollWidth - document.documentElement.clientWidth * .86,
     offsets: sections.map(section => section.offsetTop)
   }
-  render()
+  story.style.setProperty('--copy-height', copy.offsetHeight + 'px')
+  visualY = window.scrollY
+  schedule()
 }
-function render() {
+function render(now) {
   queued = false
-  const y = window.scrollY
+  // Damp the artwork only. Scrollbars, links and touch input remain native.
+  const actual = window.scrollY
+  const dt = Math.min(34, now - previousTime)
+  previousTime = now
+  visualY += (actual - visualY) * (1 - Math.exp(-dt / 85))
+  if (flatLayout.matches || Math.abs(actual - visualY) < .35 || Math.abs(actual - visualY) > innerHeight) visualY = actual
+  else schedule()
+  const y = visualY
   const { heroHeight, storyTop, storyLength, galleryTop, galleryLength, travel, offsets } = positions
-  const cut = y > heroHeight * .80
+  const cut = actual > heroHeight * .80
   header.classList.toggle('compact', cut)
   sound.classList.toggle('floating', y > 38)
   const selected = offsets.findLastIndex(top => top <= y + innerHeight * .43)
@@ -186,24 +220,39 @@ function render() {
     })
   }
   if (flatLayout.matches) {
-    for (const element of [photo, brand, film, ...prints]) element.style.removeProperty('transform')
+    for (const element of [photo, brand, film, stackFrame, copy, signoff, ...frames, ...prints]) element.style.removeProperty('transform')
     brand.style.removeProperty('opacity')
     return
   }
   if (y <= heroHeight * 1.1) {
-    photo.style.transform = 'translateY(' + y * .23 + 'px)'
-    brand.style.transform = 'translateY(' + y * .11 + 'px)'
+    const leave = clamp(y / heroHeight)
+    photo.style.transform = 'translateY(' + y * .27 + 'px) scale(' + (1 + leave * .12) + ')'
+    brand.style.transform = 'translateY(' + y * .14 + 'px) scale(' + (1 - leave * .17) + ')'
     brand.style.opacity = 1 - clamp(y / heroHeight * 2.3)
   }
   if (y > storyTop - innerHeight * 1.1 && y < storyTop + storyLength + innerHeight * 1.1) {
-    const t = (y - storyTop - storyLength / 2) / innerHeight
-    const travelY = [61, 105, 90, 68]
+    const { height, distances, layout } = positions
+    const t = clamp((y - storyTop) / storyLength)
+    const outside = y - storyTop - storyLength * t
+    copy.style.transform = 'scale(' + (1 + .035 * Math.sin(Math.PI * t)) + ')'
     prints.forEach((image, i) => {
-      const x = (i % 2 ? 1 : -1) * Math.abs(t) * 14
-      image.style.transform = 'translate3d(' + x + '%, ' + (-travelY[i] * t) + '%, 0)'
+      const { top, size, lane } = layout[i]
+      const phase = t + (lane ? -.05 : .045) * Math.sin(t * Math.PI * 2)
+      const py = top - distances[lane] * phase - outside * .22
+      const depth = Math.min(1, Math.abs((py + size / 2) / height - .5) * 2)
+      const x = (lane ? 1 : -1) * depth * 6
+      image.style.transform = 'translate3d(' + x + '%, ' + py + 'px, 0) scale(' + (1 - depth * .09) + ')'
     })
   }
+  const approach = clamp((positions.menuTop - y) / innerHeight)
+  stackFrame.style.transform = 'translateY(' + approach * 20 + '%) rotate(' + approach * 9 + 'deg)'
+  const closing = clamp((y - galleryTop - galleryLength) / innerHeight)
+  signoff.style.transform = 'scale(' + (.86 + .14 * closing) + ')'
   const t = clamp((y - galleryTop) / galleryLength)
+  frames.forEach((frame, i) => {
+    const distance = Math.min(1, Math.abs(t * 2 - i))
+    frame.style.transform = 'scale(' + (1 + distance * .085) + ')'
+  })
   film.style.transform = 'translate3d(' + (-travel * t) + 'px,0,0)'
   progress.style.transform = 'translateX(' + t * 200 + '%)'
   const moment = Math.round(t * 2)
@@ -215,10 +264,8 @@ function render() {
 moments.forEach((button, index) => button.addEventListener('click', () => {
   window.scrollTo({ top: positions.galleryTop + positions.galleryLength * index / 2, behavior: 'smooth' })
 }))
-window.addEventListener('scroll', () => {
-  if (!queued) requestAnimationFrame(render)
-  queued = true
-}, { passive: true })
+window.addEventListener('scroll', schedule, { passive: true })
+new ResizeObserver(measure).observe($('.menu'))
 window.addEventListener('resize', measure)
 flatLayout.addEventListener('change', measure)
 document.fonts.ready.then(measure)

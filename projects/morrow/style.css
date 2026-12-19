@@ -522,3 +522,48 @@ figcaption time { font-size: .94rem; color: #e1c4ad; font-variant-numeric: tabul
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* Two photographic sequences, measured from the actual print sizes. */
+.story-images img:nth-child(n+5) { display: none }
+@media (prefers-reduced-motion: no-preference) and (min-height: 611px) {
+  .story.moving { height: 306svh }
+  .moving .story-images img:nth-child(n) {
+    display: block;
+    top: 0;
+    bottom: auto;
+    width: min(20vw, 39svh);
+    aspect-ratio: 4 / 5;
+    left: 2.2%;
+    right: auto;
+  }
+  .moving .story-images img:nth-child(even) { left: auto; right: 2.5% }
+  .moving .story-images img:nth-child(4n+2) {
+    right: 7%;
+    width: min(16vw, 32svh);
+    aspect-ratio: 1;
+  }
+  .moving .story-images img:nth-child(4n+3) {
+    left: 8%;
+    width: min(15vw, 30svh);
+    aspect-ratio: 1;
+  }
+  .moving .story-images img:is(:nth-child(5), :nth-child(8), :nth-child(13)) { aspect-ratio: 6 / 5 }
+  .moving .story-copy { max-width: 52vw }
+  .moving .story-copy p:not(.eyebrow) { max-width: min(45vw, 27em) }
+  .moving .story-copy h2 { font-size: min(7.35vw, 14svh) }
+  .film figure { overflow: hidden }
+  @media (max-width: 760px) {
+    .story.moving { height: 254svh }
+    .moving .story-copy { max-width: 92vw }
+    .moving .story-copy h2 { font-size: clamp(3rem,11.4vw,5.2rem) }
+    .moving .story-copy p:not(.eyebrow) { max-width: min(78vw,24rem) }
+    .moving .story-images img:nth-child(n) { width: min(35vw, 24svh); aspect-ratio: 1; left: 4%; right: auto }
+    .moving .story-images img:nth-child(even) { left: auto; right: 4% }
+    .moving .story-images img:nth-child(4n+2) { right: 13%; width: min(27vw,20svh) }
+    .moving .story-images img:nth-child(4n+3) { left: 13%; width: min(28vw,20svh) }
+    .moving .story-images {
+      --band: calc(var(--copy-height) / 2 + 8px);
+      mask-image: linear-gradient(black calc(50% - var(--band) - 32px), transparent calc(50% - var(--band)), transparent calc(50% + var(--band)), black calc(50% + var(--band) + 32px));
+    }
+  }
+}
