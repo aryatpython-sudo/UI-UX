@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380">
+  <symbol id="market-basics" viewBox="0 0 560 380">
+    <defs>
+      <linearGradient id="ac-disc" x2="0" y2="1">
+        <stop stop-color="#ebd8ff"/>
+        <stop offset="1" stop-color="#aa70ed"/>
+      </linearGradient>
+      <linearGradient id="ac-rim">
+        <stop stop-color="#362445"/>
+        <stop offset=".34" stop-color="#8450b3"/>
+        <stop offset=".65" stop-color="#533170"/>
+        <stop offset="1" stop-color="#2d1a42"/>
+      </linearGradient>
+      <linearGradient id="ac-quarter" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#c6fff5"/>
+        <stop offset="1" stop-color="#55dbcf"/>
+      </linearGradient>
+    </defs>
+
+    <!-- The top-right quadrant translates without changing the disc's proportions. -->
+    <g fill="none" stroke-linejoin="round">
+      <g stroke="#c899f5" stroke-width="1.5" opacity=".52">
+        <ellipse cx="224" cy="245" rx="196" ry="112" stroke-dasharray="3 7"/>
+        <path d="M16 245h32m356 0h44M224 345v23M224 103a171 98 0 0 1 171 98" stroke-dasharray="5 5"/>
+        <path d="M30 74h24m-12-12v24M484 230h26m-13-13v26M451 300h12m-6-6v12"/>
+      </g>
+      <path d="M53 201v41a171 98 0 0 0 342 0v-41Z" fill="url(#ac-rim)" stroke="#c899f5" stroke-width="2.5"/>
+      <path d="M59 235v24m6-14v25m8-15v25m9-16v25m11-17v25m12-18v25m14-19v25m15-20v25m17-21v26m17-22v26m18-23v26m19-24v26m19-25v26m19-27v26m19-28v26m18-29v26m17-30v26m17-31v25m15-30v25m14-31v25m12-32v25m11-33v25m9-34v25m8-35v25m6-35v24"
+            stroke="#d7afff" stroke-width="2"/>
+      <path d="M224 103a171 98 0 1 0 171 98H224Z" fill="url(#ac-disc)" stroke="#f1e9ff" stroke-width="2.5"/>
+      <g stroke="#42245d">
+        <path d="M224 112a156 89 0 1 0 156 89" stroke-width="1.5"/>
+        <path d="M53 201h171v98m0-196v98h171" stroke-width="3"/>
+        <path d="M171 201a53 31 0 0 0 106 0m-59 8h-21m-44-76-21 13m39-11-35 22m-13 8-13 8M80 215h40m-29 7h8" stroke-width="2"/>
+      </g>
+      <path d="M224 103l33-44m-33 142 33-44m138 44 33-44" stroke="#55dbcf" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M257 116h171v41H257Z" fill="#153d43" stroke="#55dbcf" stroke-width="2.5"/>
+      <path d="M268 126h149M268 146h149" stroke="#55dbcf" stroke-width="1.5" opacity=".6"/>
+      <path d="M257 18a171 98 0 0 1 171 98H257Z" fill="url(#ac-quarter)" stroke="#dcfffc" stroke-width="2.5"/>
+      <path d="M269 30a150 84 0 0 1 144 76H269Z" stroke="#18464a" stroke-width="1.5"/>
+      <path d="M342 76h30l28-31h18" stroke="#f4feff" stroke-width="2"/>
+      <circle cx="342" cy="76" r="5" fill="#163b43" stroke="#efffff" stroke-width="2"/>
+      <path d="M84 72v28M70 86h28m344 123h23m-11.5-11.5v23" stroke="#b68cda" stroke-width="3"/>
+    </g>
+    <text x="426" y="65" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="58" fill="#87f6e4">25%</text>
+  </symbol>
+
+  <symbol id="options" viewBox="0 0 560 380">
+    <defs>
+      <linearGradient id="ac-profit" x2="0" y2="1">
+        <stop stop-color="#55dbcf" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#55dbcf" stop-opacity=".03"/>
+      </linearGradient>
+      <pattern id="ac-loss" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <path d="M1 0v9" stroke="#ff8598" stroke-opacity=".35" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <!-- P/L per share at expiry, ₹5 premium. x = 90 + 16(S − 90), y = 193 − 12(P/L). -->
+    <g fill="none" stroke-linejoin="round">
+      <path d="M90 73h432M90 133h432M90 253h432M170 53v228M250 53v228M330 53v228M410 53v228M490 53v228"
+            stroke="#a9a0bf" opacity=".24" stroke-width="1.5" stroke-dasharray="3 6"/>
+      <path d="M90 193v60h160l80-60Z" fill="url(#ac-loss)"/>
+      <path d="M330 193 514 55v138Z" fill="url(#ac-profit)"/>
+      <path d="M90 48v234h436M90 193h436M82 73h8m-8 60h8m-8 60h8m-8 60h8m80 29v6m80-6v8m80-8v8m80-8v6m80-6v6"
+            stroke="#b1adbd" stroke-width="2"/>
+      <path d="M250 253v37M330 193v94" stroke="#c899f5" stroke-dasharray="4 4" stroke-width="2"/>
+      <path d="M90 253h160l80-60" stroke="#ff8598" opacity=".16" stroke-width="17"/>
+      <path d="M330 193 514 55" stroke="#55dbcf" opacity=".16" stroke-width="17"/>
+      <path d="M90 253h160l80-60" stroke="#ff98aa" stroke-width="6"/>
+      <path d="M330 193 514 55" stroke="#6df4de" stroke-width="6"/>
+      <path d="M330 193v-41l-26-26H123" stroke="#d7adff" stroke-width="2"/>
+      <circle cx="250" cy="253" r="8" fill="#201429" stroke="#ff98aa" stroke-width="4"/>
+      <circle cx="330" cy="193" r="15" stroke="#c899f5" stroke-width="1.5"/>
+      <circle cx="330" cy="193" r="8" fill="#1a1323" stroke="#e5c8ff" stroke-width="4"/>
+      <circle cx="514" cy="55" r="5" fill="#b9fff2"/>
+    </g>
+    <g font-family="Outfit, sans-serif" font-size="24" font-weight="600" fill="#f8f7fb">
+      <g text-anchor="end">
+        <text x="74" y="81" fill="#72e8dc">+₹10</text>
+        <text x="74" y="201">₹0</text>
+        <text x="74" y="261" fill="#ff9eb0">−₹5</text>
+      </g>
+      <text x="90" y="31" fill="#cbc5d7">Profit / loss</text>
+      <text x="123" y="113" fill="#ddbbff">Break-even ₹105</text>
+      <text x="250" y="317" text-anchor="middle">Strike ₹100</text>
+      <text x="306" y="360" fill="#cbc5d7" text-anchor="middle">Share price at expiry</text>
+    </g>
+  </symbol>
+
+  <symbol id="trading" viewBox="0 0 560 380">
+    <defs>
+      <linearGradient id="ac-body" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#befff4"/>
+        <stop offset=".42" stop-color="#55dbcf"/>
+        <stop offset="1" stop-color="#24968f"/>
+      </linearGradient>
+      <pattern id="ac-candle-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+        <path d="M1 0v10" stroke="#153b3e" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <!-- One rising bar, scaled at 38 drawing units per rupee. -->
+    <g fill="none">
+      <g stroke="#c899f5" stroke-width="1.5" opacity=".35">
+        <path d="M36 114h176m136 152h176M36 190h488M180 38v304m200-304v304M280 12v356" stroke-dasharray="3 7"/>
+        <path d="M24 177v26m-8-13h16m504-13v26m-8-13h16M227 38v12m106-12v12M227 342v-12m106 12v-12"/>
+      </g>
+      <path d="M280 38v304" stroke="#55dbcf" stroke-width="16" opacity=".13"/>
+      <path d="M280 38v304" stroke="#8cf7e8" stroke-width="6"/>
+      <path d="M227 114h106v152H227Z" fill="url(#ac-body)" stroke="#c8fffa" stroke-width="3"/>
+      <path d="M227 200l106-48v114H227Z" fill="url(#ac-candle-hatch)" opacity=".5"/>
+      <path d="M235 122h90v136h-90Z" stroke="#173b3e" stroke-width="1.5"/>
+      <path d="M246 135v26m0 7v7" stroke="#f4fffe" stroke-width="4"/>
+      <path d="M166 38h114M166 266h61m106-152h61M280 342h114" stroke="#c899f5" stroke-width="2.5"/>
+      <g fill="#211630" stroke="#e0bfff" stroke-width="3">
+        <circle cx="280" cy="38" r="7"/>
+        <circle cx="333" cy="114" r="7"/>
+        <circle cx="227" cy="266" r="7"/>
+        <circle cx="280" cy="342" r="7"/>
+      </g>
+    </g>
+    <g font-family="Outfit, sans-serif" font-size="25" font-weight="500" fill="#d5b1fe">
+      <text x="53" y="43">High</text>
+      <text x="53" y="235">Open</text>
+      <text x="407" y="110">Close</text>
+      <text x="407" y="309">Low</text>
+    </g>
+    <g font-family="Barlow Condensed, sans-serif" font-size="41" font-weight="800" fill="#f8f7fb">
+      <text x="53" y="83">₹106</text>
+      <text x="53" y="275">₹100</text>
+      <text x="407" y="150">₹104</text>
+      <text x="407" y="349">₹98</text>
+    </g>
+  </symbol>
+
+  <symbol id="investing" viewBox="0 0 560 380">
+    <defs>
+      <linearGradient id="ac-coin-rim">
+        <stop stop-color="#452867"/>
+        <stop offset=".4" stop-color="#966ad2"/>
+        <stop offset="1" stop-color="#452867"/>
+      </linearGradient>
+      <g id="ac-coin" stroke="#dab6ff" stroke-width="2.5">
+        <path d="M-67 0v33a67 22 0 0 0 134 0V0Z" fill="url(#ac-coin-rim)"/>
+        <path d="M-62 14v21m7-17v21m8-17v21m8-18v21m9-19v21m10-20v21m10-20v21m10-20v21m10-22v21m10-22v21m10-22v21m9-23v21m8-24v21m8-25v21m7-25v21" stroke-width="2"/>
+        <ellipse rx="67" ry="22" fill="#bb90ec"/>
+        <ellipse rx="54" ry="15" fill="#472c62" stroke="#26183c" stroke-width="2"/>
+        <path d="M-14 2h28" stroke="#ede2ff" stroke-width="3"/>
+      </g>
+      <g id="ac-sprout" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 0v-92" stroke="#7ce6d4" stroke-width="5"/>
+        <path d="M0-56Q-60-53-68-111Q-5-108 0-56Z" fill="#55dbcf" stroke="#8df5e5" stroke-width="3"/>
+        <path d="M0-91Q7-145 73-149Q61-91 0-91Z" fill="#83f4e1" stroke="#a8fff2" stroke-width="3"/>
+        <path d="M-47-93Q-24-83-4-61M5-95Q24-116 50-131" fill="none" stroke="#165554" stroke-width="3.5"/>
+      </g>
+    </defs>
+    <!-- The equal coins are contributions, not portfolio returns. -->
+    <g stroke="#8a7a9c" fill="none" stroke-width="1.5">
+      <path d="M28 297h504" stroke-dasharray="4 6"/>
+      <path d="M99 268v29m181-29v29m181-29v29"/>
+      <path d="M99 104v80m181-109v67m181-123v77" opacity=".6" stroke-dasharray="3 7"/>
+    </g>
+    <use href="#ac-coin" x="99" y="212"/>
+    <use href="#ac-coin" x="280" y="212"/>
+    <use href="#ac-coin" x="461" y="212"/>
+    <use href="#ac-sprout" transform="translate(99 212) scale(.47)"/>
+    <use href="#ac-sprout" transform="translate(280 212) scale(.75)"/>
+    <use href="#ac-sprout" transform="translate(461 212) scale(1.1)"/>
+    <g stroke="#55dbcf" stroke-width="3" fill="none">
+      <path d="M45 135h16m-8-8v16m150-54h20m-10-10v20m166-54h24m-12-12v24m104 97h16m-8-8v16"/>
+      <circle cx="99" cy="297" r="6" fill="#162c2b"/>
+      <circle cx="280" cy="297" r="6" fill="#162c2b"/>
+      <circle cx="461" cy="297" r="6" fill="#162c2b"/>
+    </g>
+    <g fill="#f8f7fb" font-family="Barlow Condensed, sans-serif" font-size="43" font-weight="800" text-anchor="middle">
+      <text x="99" y="350">₹100</text>
+      <text x="280" y="350">₹100</text>
+      <text x="461" y="350">₹100</text>
+    </g>
+  </symbol>
+
+  <symbol id="risk" viewBox="0 0 560 380">
+    <defs>
+      <linearGradient id="ac-peak" x2="0" y2="1">
+        <stop stop-color="#c899f5" stop-opacity=".36"/>
+        <stop offset="1" stop-color="#c899f5" stop-opacity=".02"/>
+      </linearGradient>
+      <pattern id="ac-drop" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+        <path d="M1 0v11" stroke="#ff8598" stroke-width="2" opacity=".48"/>
+      </pattern>
+    </defs>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M28 81h476M28 186h358M28 291h476M186 81v238M392 81v238" stroke="#ccc1e0" opacity=".45" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <path d="M28 314v-87l27-36 20 17 35-58 21 20 55-89 30 49 33-19 25 61 27-15 45 82 17-10 29 62v23Z" fill="url(#ac-peak)"/>
+      <path d="M186 81l30 49 33-19 25 61 27-15 45 82 17-10 29 62V81Z" fill="url(#ac-drop)"/>
+      <path d="M28 227l27-36 20 17 35-58 21 20 55-89" stroke="#c899f5" stroke-width="15" opacity=".18"/>
+      <path d="M28 227l27-36 20 17 35-58 21 20 55-89" stroke="#dab3ff" stroke-width="5"/>
+      <path d="M186 81l30 49 33-19 25 61 27-15 45 82 17-10 29 62" stroke="#ff8598" stroke-width="15" opacity=".16"/>
+      <path d="M186 81l30 49 33-19 25 61 27-15 45 82 17-10 29 62" stroke="#ff97a9" stroke-width="5"/>
+      <path d="M186 81h306m-100 210h100m-25-210v68m0 74v68" stroke="#ffb1bc" stroke-width="2"/>
+      <g stroke="#c899f5">
+        <circle cx="186" cy="81" r="16" stroke-width="1.5"/>
+        <circle cx="186" cy="81" r="8" stroke-width="4" fill="#171021"/>
+      </g>
+      <g stroke="#ff99aa">
+        <circle cx="392" cy="291" r="16" stroke-width="1.5"/>
+        <circle cx="392" cy="291" r="8" stroke-width="4" fill="#22101a"/>
+      </g>
+      <path d="M22 114h20m-10-10v20m64 136h16m-8-8v16" stroke="#c899f5" stroke-width="2"/>
+    </g>
+    <g font-family="Outfit, sans-serif" font-size="29" font-weight="600" text-anchor="middle" fill="#f8f7fb">
+      <text x="186" y="48">Peak ₹100</text>
+      <text x="392" y="351">₹80</text>
+    </g>
+    <text x="467" y="204" font-family="Barlow Condensed, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#ff9bac">−20%</text>
+  </symbol>
+</svg>

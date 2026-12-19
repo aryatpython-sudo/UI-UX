@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0c10">
+  <title>QuaNifty — Practice stock and options trading</title>
+  <meta name="description" content="Learn how stocks and options work with short market puzzles, interactive lessons and free paper trading contests. Practice with virtual money on QuaNifty.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme_tokens.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="queue.css">
+  <link rel="stylesheet" href="academy.css">
+  <link rel="stylesheet" href="contest.css">
+  <link rel="stylesheet" href="bull.css">
+  <link rel="stylesheet" href="trade.css">
+  <script src="page.js" defer></script>
+  <script src="bull.js" defer></script>
+  <script src="trade.js" defer></script>
+  <script src="console.js" defer></script>
+  <script src="queue.js" defer></script>
+  <script src="academy.js" defer></script>
+  <script src="contest.js" defer></script>
+</head>
+<body id="top">
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="emblem" viewBox="0 0 44 40">
+      <path d="M19.5 0a19.5 19.5 0 1 0 0 39A19.5 19.5 0 0 0 19.5 0Zm0 9a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Z" fill-rule="evenodd"/>
+      <path d="M23 20h9l12 19H33.5z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <header class="mast">
+    <div class="market-strip" aria-label="Simulated stock quotes">
+      <span class="strip-label"><i aria-hidden="true"></i>Simulated</span>
+      <div class="strip-quotes">
+        <span class="strip-quote" data-quote="Cedar">Cedar <b>₹102.00</b> <em>+2.00%</em></span>
+        <span class="strip-quote" data-quote="Juniper" data-direction="down">Juniper <b>₹239.40</b> <em>−0.25%</em></span>
+        <span class="strip-quote" data-quote="Banyan">Banyan <b>₹54.93</b> <em>+1.72%</em></span>
+      </div>
+    </div>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="QuaNifty home">QuaNifty</a>
+      <nav aria-label="Explore" id="nav">
+        <a href="#candle">Puzzles</a><a href="#trade">Trade replay</a><a href="#academy">Academy</a><a href="#contests">Contests</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="account">
+        <a href="/login">Log in</a>
+        <a class="button" href="/register">Sign up <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section id="opening" aria-labelledby="intro">
+      <div class="wrap landing">
+        <div class="intro">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Paper trading simulator</p>
+          <h1 id="intro"><span>Play the</span>
+            <span class="under">market<span class="period">.</span>
+              <svg viewBox="0 0 470 35" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M6 12H260L275 24H431L448 12H464M6 22H111"/>
+              </svg>
+            </span>
+          </h1>
+          <p class="summary">Practice trading stocks and options with virtual cash. Solve market puzzles and join free contests.</p>
+          <div class="intro-action">
+            <a class="button hot" href="/learn/first-trade">Try a 2-minute puzzle <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <small>No account needed</small>
+          </div>
+        </div>
+
+        <div id="toy" role="group" aria-label="Guess the next move in a fictional stock">
+          <div class="shadow"></div>
+          <div class="machine">
+            <div class="shell">
+              <div class="plate">
+                <div class="qa-top">
+                  <span><svg aria-hidden="true"><use href="#emblem"/></svg>QuaNifty</span>
+                  <span class="model">QN–01 <i></i></span>
+                </div>
+                <div class="lcd">
+                  <div class="readout"><span id="ticker">CEDAR</span><span class="sim">SIMULATED</span></div>
+                  <div class="value"><span id="price">₹102.00</span><span id="change">+2.00%</span></div>
+                  <svg id="graph" viewBox="0 0 340 117" role="img" aria-label="Fictional Cedar price chart">
+                    <defs><pattern id="matrix" width="34" height="28" patternUnits="userSpaceOnUse"><path d="M34 0H0V28" stroke="var(--chart-grid)" fill="none"/></pattern></defs>
+                    <rect width="340" height="117" fill="url(#matrix)"/>
+                    <g id="bars"><path d="m0 88 42-12 37 25 29-40 25 3 52-33 39 25 50-9 49-36" stroke="currentColor" stroke-width="3" fill="none"/></g>
+                  </svg>
+                  <div id="read" role="status">Next move? <span>▲ Up &nbsp; ▼ Down</span></div>
+                </div>
+                <div class="controls">
+                  <div class="selector">
+                    <span class="ticks" aria-hidden="true"></span>
+                    <button id="dial" aria-label="Switch fictional stock" title="Switch stock"><i></i></button>
+                    <span>Stock</span>
+                  </div>
+                  <div class="rocker">
+                    <button class="key" data-dir="-1" aria-label="Guess down"><i></i></button>
+                    <span>Down</span>
+                  </div>
+                  <div class="rocker">
+                    <button class="key" data-dir="1" aria-label="Guess up"><i></i></button>
+                    <span>Up</span>
+                  </div>
+                </div>
+                <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="bolt left"></span><span class="bolt right"></span>
+              </div>
+            </div>
+          </div>
+          <div class="note" aria-hidden="true">Try the buttons
+            <svg viewBox="0 0 104 72"><path d="M62 69V45L44 27H8M17 18L8 27L17 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+          </div>
+          <noscript><a href="/learn/puzzles">Play a market puzzle ↗</a></noscript>
+        </div>
+        <div class="footline">
+          <a href="#bull"><span class="go-down" aria-hidden="true">↓</span> Scroll to explore</a>
+          <div class="utilities">
+            <button id="sound" aria-pressed="false"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound <span>off</span></button>
+            <button class="motion" aria-pressed="true"><i aria-hidden="true"></i>Motion <span>on</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bull" aria-label="Market sentiment">
+      <div class="bull-stage">
+        <div class="wrap bull-header">
+          <p class="eyebrow">02 / Market sentiment</p>
+          <a class="text-link" href="#candle">Read the chart</a>
+        </div>
+        <div class="bull-art" aria-hidden="true"></div>
+        <div class="wrap bull-copy">
+          <div>
+            <h3>The <em>bull</em></h3>
+            <p class="explain">Bulls expect prices to rise.</p>
+          </div>
+          <div>
+            <h3>The <em>bear</em></h3>
+            <p class="explain">Bears expect prices to fall.</p>
+          </div>
+          <div>
+            <h3>The <em>clash</em></h3>
+            <p class="explain" id="bull-hint">Click the arena or press Enter to clash.</p>
+          </div>
+        </div>
+        <button class="bull-trigger" type="button" aria-label="Play the bull and bear clash" aria-describedby="bull-hint" disabled></button>
+        <div class="bull-steps" role="group" aria-label="Market sentiment chapters">
+          <button type="button">01 Bull</button>
+          <button type="button">02 Bear</button>
+          <button type="button">03 Clash</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="candle" aria-labelledby="case-title">
+      <div class="case-pin">
+        <div class="wrap lab">
+          <div>
+            <p class="eyebrow">03 / Reading charts</p>
+            <h2 id="case-title">One candle.<br>Two <em>exits.</em></h2>
+            <p class="explain">The price opened at ₹100 and closed at ₹102. Your trade ends the moment it hits ₹104 or ₹96. Can you tell which came first?</p>
+            <a class="text-link" href="/learn/puzzles/one-candle">Solve the candle puzzle <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="plot">
+            <figcaption><span>One minute</span><span>Simulated share price</span></figcaption>
+            <svg viewBox="0 0 520 350" role="img" aria-label="Both paths open at 100, reach a high of 106 and a low of 94, then close at 102. One reaches 104 first, the other reaches 96 first.">
+              <path class="guides" d="M12 37H447 M12 83H447 M12 129H447 M12 175H447 M12 267H447 M12 313H447"/>
+              <g class="scale"><text x="464" y="43">₹106</text><text x="464" y="89">₹104</text><text x="464" y="135">₹102</text><text x="464" y="181">₹100</text><text x="464" y="273">₹96</text><text x="464" y="319">₹94</text></g>
+              <g id="stick"><path d="M230 37V313" stroke="currentColor" stroke-width="4"/><rect x="203" y="129" width="54" height="46" rx="2" fill="currentColor"/></g>
+              <g id="traces">
+                <g class="trace a"><path d="M12 175 157 37 302 313 447 129" pathLength="1"/><circle cx="108.67" cy="83" r="8"/></g>
+                <g class="trace b"><path d="M12 175 157 313 302 37 447 129" pathLength="1"/><rect x="101.67" y="260" width="14" height="14"/></g>
+              </g>
+            </svg>
+            <div class="paths" role="group" aria-label="Compare price paths">
+              <button data-view="both" aria-pressed="true">Compare</button>
+              <button data-view="a" aria-pressed="false"><span>●</span> Path A</button>
+              <button data-view="b" aria-pressed="false"><span>■</span> Path B</button>
+            </div>
+            <p id="finding" role="status">Same four prices. Two possible sequences.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="queue" aria-labelledby="queue-title"><div class="wrap">
+      <p class="eyebrow">04 / Order queue</p>
+      <h2 id="queue-title">Who got there <em>first?</em></h2>
+      <p>900 shares are ahead of yours at ₹250. A seller arrives with 600. Does your order for 100 shares go through?</p>
+      <a class="text-link" href="/learn/puzzles/the-unfilled-order">Try the order puzzle <span aria-hidden="true">↗</span></a>
+    </div></section>
+
+    <section id="trade" aria-label="Trade replay">
+      <div class="replay">
+        <div class="replay-sky" aria-hidden="true"></div>
+        <div class="wrap replay-inner">
+          <div class="replay-header">
+            <p class="eyebrow">05 / Trade replay</p>
+            <span><i class="signal"></i> Simulated</span>
+          </div>
+          <div class="replay-market" aria-hidden="true">
+            <canvas width="960" height="720"></canvas>
+          </div>
+          <div class="replay-scenes">
+            <section aria-labelledby="buy-title">
+              <p class="eyebrow">01 / Entry</p>
+              <h3 id="buy-title">Buy one<br> <em>share.</em></h3>
+              <p class="explain">You buy one share of Cedar for ₹100 in virtual cash. Every ₹1 move changes your position by ₹1.</p>
+            </section>
+            <section aria-labelledby="hold-title">
+              <p class="eyebrow">02 / Holding</p>
+              <h3 id="hold-title">Down<br> <em>four.</em></h3>
+              <p class="explain">Cedar drops to ₹96. You still own the share, so the ₹4 loss can change with the next price move.</p>
+            </section>
+            <section aria-labelledby="sell-title">
+              <p class="eyebrow">03 / Exit</p>
+              <h3 id="sell-title">Six rupees<br> <em>up.</em></h3>
+              <p class="explain">Cedar rebounds to ₹106 and you sell. The difference between ₹106 and ₹100 is your ₹6 profit before fees.</p>
+            </section>
+          </div>
+          <div class="replay-footer">
+            <div class="replay-steps" role="group" aria-label="Jump to a trade stage">
+              <button type="button">01 Buy</button>
+              <button type="button">02 Hold</button>
+              <button type="button">03 Sell</button>
+            </div>
+            <a href="#academy">Academy ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="academy" aria-labelledby="academy-title"><div class="wrap">
+      <p class="eyebrow">06 / Academy</p>
+      <h2 id="academy-title">Find your <em>subject.</em></h2>
+      <div class="ac-subjects" role="group" aria-label="Academy subjects">
+        <button type="button" data-topic="market-basics">Market basics</button>
+        <button type="button" data-topic="options">Options</button>
+        <button type="button" data-topic="trading">Day trading</button>
+        <button type="button" data-topic="investing">Investing</button>
+        <button type="button" data-topic="risk">Risk management</button>
+      </div>
+      <noscript>Enable JavaScript to view the subject previews.</noscript>
+    </div>
+      <section id="ac-preview" aria-labelledby="ac-title" tabindex="-1" hidden></section>
+    </section>
+
+    <section id="options" aria-labelledby="option-title">
+      <div class="wrap option-content">
+        <article class="slip" aria-label="Fictional option exercise">
+          <div class="slip-top"><svg aria-hidden="true"><use href="#emblem"/></svg> Exercise 07 <span>Practice only</span></div>
+          <p>NIFTY at expiry</p>
+          <strong class="quote">24,060</strong>
+          <dl>
+            <div><dt>Call strike</dt><dd>24,000</dd></div>
+            <div><dt>Premium paid</dt><dd>100 points</dd></div>
+          </dl>
+          <div class="clue">
+            <p>Subtract the 100 points you paid from the call’s expiry value.</p>
+            <canvas id="foil" aria-hidden="true"></canvas>
+          </div>
+          <button id="reveal" hidden aria-expanded="false">Reveal clue</button>
+        </article>
+        <div>
+          <p class="eyebrow">07 / Options</p>
+          <h2 id="option-title">Up 60 points.<br><em>Did you win?</em></h2>
+          <p class="explain">You bought a call and the index rose, just as you thought it would. Scratch the foil for a clue, then check your answer.</p>
+          <a class="button" href="/learn/first-trade">Try the options puzzle <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contests" aria-labelledby="contests-title"><div class="wrap">
+      <p class="eyebrow">08 / Contests</p>
+      <h2 id="contests-title">Join the <em>trading floor.</em></h2>
+      <p>Free entry. Virtual cash. A fictional market for everyone in the contest. Ages 18 and up.</p>
+      <a class="button" href="/contests">Sign in for contests <span aria-hidden="true">↗</span></a>
+    </div></section>
+
+    <section id="shelf" aria-labelledby="shelf-title">
+      <div class="wrap">
+        <p class="eyebrow">09 / More market puzzles</p>
+        <h2 id="shelf-title">Pick a <em>case.</em></h2>
+        <div class="case-list">
+          <a href="/learn/puzzles/the-backtest-clock"><small>01</small><span>The perfect clock</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><g transform="translate(100 60)">
+              <circle r="55" fill="var(--panel)"/><circle r="46" fill="none" stroke-dasharray="2 10.04" stroke-width="7"/>
+              <path d="M0 -33V0L-25 10" fill="none" stroke-width="7"/><path class="hand" d="M0 10V-39" stroke="var(--cyan)" stroke-width="3"/><circle r="5"/>
+            </g></svg>
+            <small>Strategy testing</small><span aria-hidden="true">↗</span></a>
+          <a href="/learn/puzzles/the-flat-hedge"><small>02</small><span>The flat hedge</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M83 103l17-38 17 38z" fill="var(--violet)"/><g class="beam">
+              <path d="M29 65H171" stroke-width="6"/><circle cx="55" cy="39" r="22" fill="var(--cyan)"/><rect x="121" y="17" width="42" height="44" fill="var(--surface2)"/>
+            </g></svg>
+            <small>Portfolio risk</small><span aria-hidden="true">↗</span></a>
+          <a href="/learn/puzzles/the-profit-headline"><small>03</small><span>Behind the headline</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><g class="paper">
+              <rect x="33" y="16" width="120" height="90" fill="var(--violet)"/><rect x="41" y="9" width="120" height="90" fill="var(--panel)"/>
+              <path stroke-width="8" d="M51 24H150"/><path stroke-width="4" d="M51 41h47M51 51h47M51 61h47M51 71h47M51 81h47"/><path fill="var(--panel-raised)" d="M107 40h44v42h-44z"/><path fill="none" stroke-width="4" d="m114 71 9-13 8 6 13-16"/>
+            </g></svg>
+            <small>Earnings</small><span aria-hidden="true">↗</span></a>
+          <a href="/learn/puzzles/busy-futures"><small>04</small><span>A busy day in futures</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><g class="volumes" fill="var(--cyan)">
+              <rect x="38" y="60" width="21" height="42"/><rect x="71" y="25" width="21" height="77"/>
+              <rect x="104" y="51" width="21" height="51"/><rect x="137" y="9" width="21" height="93"/>
+            </g></svg>
+            <small>Futures</small><span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="text-link" href="/learn/puzzles">All market puzzles <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">10 / FAQ</p><h2 id="faq-title">Questions?</h2>
+          <svg class="speech" viewBox="0 0 235 138" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+            <g class="question">
+              <path fill="var(--violet)" d="M15 63C2 20 46 8 70 8s68 13 68 52c0 43-59 50-78 45l-31 23 4-38Q19 80 15 63Z"/>
+              <path fill="var(--panel)" d="M10 58C-3 15 41 3 65 3s68 13 68 52c0 43-59 50-78 45l-31 23 4-38Q14 75 10 58Z"/>
+              <path stroke-width="8" d="M48 42Q49 25 67 25C90 25 90 46 77 51Q66 55 66 65"/>
+              <circle cx="66" cy="77" r="4" fill="currentColor"/>
+            </g>
+            <g class="reply">
+              <path fill="var(--panel-raised)" d="M104 76c0-29 39-42 68-39 42 5 63 28 55 52q-6 17-21 22l7 24-31-17c-61 3-78-16-78-42Z"/>
+              <circle cx="139" cy="79" r="5" fill="currentColor"/><circle cx="164" cy="79" r="5" fill="currentColor"/><circle cx="189" cy="79" r="5" fill="currentColor"/>
+              <path d="m141 78 17 14 31-34" stroke-width="8"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <details><summary>Is this real money?</summary><p>No. The puzzles use fictional examples and contest balances are virtual. Nothing you do here places an order on an exchange.</p></details>
+          <details><summary>Where should I start?</summary><p>Try <a href="/learn/puzzles/one-candle">One candle, two exits</a> or preview Market basics on the <a href="#academy">Academy shelf</a>.</p></details>
+          <details><summary>Do I need an account?</summary><p>Guests can play puzzles and preview all five subjects. Sign in to open the Academy, save lesson progress and enter contests.</p></details>
+          <details><summary>How do contests work?</summary><p>Participants aged 18 and up compete in a shared fictional market. Entry is free. Your final virtual balance determines your rank. There are no cash prizes.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="outro">
+        <h2>Ready to play?</h2>
+        <a href="/learn/first-trade" class="button hot">Try a 2-minute puzzle <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <a class="wordmark" href="#top" aria-label="QuaNifty, back to top"><svg viewBox="0 0 1000 200" aria-hidden="true"><text x="0" y="155" textLength="998" lengthAdjust="spacingAndGlyphs">QuaNifty</text></svg></a>
+      <div class="base">
+        <span>© 2026 QuaNifty</span>
+        <nav aria-label="Footer"><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/risk">Risk disclosure</a><a href="/legal/support">Support</a></nav>
+        <button class="motion" aria-pressed="true"><i aria-hidden="true"></i>Motion <span>on</span></button><a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

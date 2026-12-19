@@ -1,0 +1,87 @@
+#bull {border-top:1px solid var(--line);background:var(--bg)}
+.bull-stage {position:relative;isolation:isolate;overflow:clip;padding-block:clamp(32px,5vw,72px)}
+.bull-header {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bull-header .eyebrow {margin:0}
+.bull-art {
+  width:min(100%,1080px);aspect-ratio:100/43;margin:2rem auto;
+  background:center / contain no-repeat url("assets/bull.webp");
+}
+#bull:not(.cinematic) .bull-art {opacity:.82}
+.bull-art::before,.bull-art::after {
+  position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 34% 52% at 26% 51%,#7965c041,transparent);
+}
+.bull-art::after {background:radial-gradient(ellipse 33% 53% at 76% 47%,#b75da22e,transparent)}
+.bull-copy {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.bull-copy>div:nth-child(2) {text-align:right}
+.bull-copy h3 {
+  font:800 clamp(36px,6.7vw,104px)/.9 var(--f-display);
+  letter-spacing:-.025em;text-transform:uppercase;
+}
+.bull-copy em {color:var(--accent)}
+.bull-copy>div:nth-child(2) em {color:#e6aadf}
+.bull-copy .explain {margin:.9em 0 0;max-width:none}
+.bull-copy>div:last-child,.bull-steps,.bull-trigger {display:none}
+@media(max-width:560px) {
+  .bull-header .eyebrow {font-size:10px;letter-spacing:.06em}
+  .bull-header .eyebrow::before {display:none}
+  .bull-header .text-link {font-size:14px}
+  .bull-copy {gap:12px}
+  .bull-copy h3 {font-size:9vw}
+  .bull-copy .explain {font-size:15px;line-height:1.35}
+  .bull-art {margin:24px auto}
+}
+
+/* Only eligible desktops get a scroll runway and a canvas. */
+#bull.cinematic {height:400svh;--controls-bottom:2.5svh}
+.cinematic .bull-stage {position:sticky;top:0;height:100svh;padding:0}
+/* Share the chapter baseline so the returning site header can't cover the link. */
+.cinematic .bull-header {position:absolute;inset:5% 0 var(--controls-bottom);z-index:3;pointer-events:none;align-items:flex-start}
+.cinematic .bull-header a {
+  align-self:flex-end;min-height:44px;pointer-events:auto;padding:10px 16px;background:var(--bg);border:1px solid var(--accent);
+  font:400 clamp(11px,.9vw,14px)/1.35 var(--mono);text-transform:uppercase;letter-spacing:.09em;
+}
+.cinematic .bull-header a:is(:hover,:focus-visible) {background:var(--accent);color:var(--on-accent)}
+.cinematic .bull-art {position:absolute;inset:0;margin:0;width:100%;aspect-ratio:auto;background:none}
+.bull-art canvas {display:block;width:100%;height:100%}
+.cinematic .bull-art::before {
+  background:radial-gradient(ellipse 34% 56% at 31% 51%,#7965c04a,transparent);
+  opacity:var(--bull-light,1);
+}
+.cinematic .bull-art::after {
+  background:radial-gradient(ellipse 35% 62% at 70% 49%,#c670aa3a,transparent);
+  opacity:var(--bear-light,0);
+}
+.cinematic .bull-copy {display:block;position:absolute;inset:0;pointer-events:none}
+.cinematic .bull-copy>div {position:absolute;top:50%;left:65%;opacity:0;text-align:left}
+.cinematic .bull-copy>div:nth-child(2) {left:0}
+.cinematic .bull-copy h3 {font-size:min(10.6vw,17svh,170px)}
+.cinematic .bull-copy em {display:block}
+.cinematic .bull-copy .explain {font-size:clamp(16px,1.55vw,25px)}
+.cinematic .bull-copy>div:last-child {display:block;left:0;top:19%}
+.cinematic .bull-copy>div:last-child h3 {font-size:min(6.5vw,10svh,110px)}
+.cinematic .bull-copy>div:last-child em {display:inline}
+#bull-hint {font:400 clamp(10px,.94vw,15px)/1.5 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+.cinematic .bull-trigger:enabled {display:block;position:absolute;inset:0;width:100%;height:100%}
+.bull-trigger:focus-visible {outline-offset:-6px}
+.cinematic .bull-steps {
+  position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:clamp(18px,3.5vw,60px);
+  background:linear-gradient(transparent,#0d0c10ef);padding:5svh 0 var(--controls-bottom);pointer-events:none;
+}
+.bull-steps button {
+  min-height:44px;min-width:clamp(85px,9vw,142px);border-bottom:1px solid var(--border-strong);
+  color:var(--muted);text-transform:uppercase;letter-spacing:.1em;
+  font:400 clamp(11px,.89vw,14px)/1.4 var(--mono);pointer-events:auto;
+}
+.bull-steps button:is([aria-current],:hover) {color:var(--accent);border-color:currentColor}
+@media(max-height:640px) {
+  #bull.cinematic {--controls-bottom:1svh}
+  .cinematic .bull-header {top:4%}
+  .cinematic .bull-copy>div:last-child h3 {font-size:8svh}
+  #bull-hint {margin-top:.5em}
+}
+@media(max-height:800px) {
+  .mast.docked.show+main .cinematic .bull-copy>div:last-child {
+    top:max(19%,150px);text-shadow:0 1px 4px var(--bg),0 2px 12px var(--bg);
+  }
+}
